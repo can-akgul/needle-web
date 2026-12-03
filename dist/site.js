@@ -36,3 +36,54 @@ for (const [index, tab] of tabs.entries()) {
     tabs[nextIndex].focus();
   });
 }
+
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) {
+        target.classList.add('is-revealed');
+        revealObserver.unobserve(target);
+      }
+    }
+  }, { threshold: 0.14 });
+
+  for (const section of document.querySelectorAll('[data-reveal]')) {
+    revealObserver.observe(section);
+  }
+}
+
+const heroCollage = document.querySelector('.hero-visual');
+
+if (heroCollage) {
+  const pointerMotion = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  let driftFrame = 0;
+  let pointerX;
+  let pointerY;
+
+  function resetDrift() {
+    cancelAnimationFrame(driftFrame);
+    driftFrame = 0;
+    heroCollage.style.removeProperty('--drift-x');
+    heroCollage.style.removeProperty('--drift-y');
+  }
+
+  heroCollage.addEventListener('pointermove', (event) => {
+    if (!pointerMotion.matches || event.pointerType === 'touch') return;
+
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    if (driftFrame) return;
+
+    driftFrame = requestAnimationFrame(() => {
+      const { left, top, width, height } = heroCollage.getBoundingClientRect();
+      heroCollage.style.setProperty('--drift-x', `${((pointerX - left) / width - 0.5) * 22}px`);
+      heroCollage.style.setProperty('--drift-y', `${((pointerY - top) / height - 0.5) * 16}px`);
+      driftFrame = 0;
+    });
+  }, { passive: true });
+
+  heroCollage.addEventListener('pointerleave', resetDrift);
+  pointerMotion.addEventListener('change', resetDrift);
+}
