@@ -49,8 +49,8 @@ if (!reducedMotion.matches && 'IntersectionObserver' in window) {
     }
   }, { threshold: 0.14 });
 
-  for (const section of document.querySelectorAll('[data-reveal]')) {
-    revealObserver.observe(section);
+  for (const element of document.querySelectorAll('[data-reveal], [data-brush="scroll"]')) {
+    revealObserver.observe(element);
   }
 }
 
