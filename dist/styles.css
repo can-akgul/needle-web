@@ -891,18 +891,32 @@ em { font-weight: inherit; }
     animation: reveal-up .56s var(--ease-out) var(--reveal-delay, 0ms) backwards;
   }
 
-  .brush-mark[data-brush="intro"]::before, .brush-mark.is-revealed::before {
-    animation: brush-sweep .9s var(--ease-out) .24s both;
+  .brush-mark::before { mask-size: 0 100%; }
+
+  .brush-mark.is-revealed::before {
+    animation: brush-sweep .98s ease-in-out .12s both;
   }
 
-  @supports (view-timeline-name: --brush-view) and (animation-range: entry 5% cover 42%) {
-    .brush-mark[data-brush="scroll"] { view-timeline-name: --brush-view; }
+  @supports (view-timeline-inset: 0 16%) and (animation-range: contain 0% contain 74%) {
+    .brush-mark[data-brush="scroll"] {
+      view-timeline-name: --brush-view;
+      view-timeline-inset: 0 var(--brush-inset, 16%);
+    }
+
     .brush-mark[data-brush="scroll"]::before {
       animation: brush-sweep auto linear both;
       animation-timeline: --brush-view;
-      animation-range: entry 5% cover 42%;
+      animation-range: contain 0% contain var(--brush-end, 74%);
     }
 
+    /* The final heading has less room to travel before the footer. */
+    .assistant-copy {
+      --brush-inset: 0px;
+      --brush-end: min(74%, 14rem);
+    }
+  }
+
+  @supports (view-timeline-name: --hoarding-view) and (animation-range: entry 55% cover 56%) {
     .hoarding-notes { view-timeline-name: --hoarding-view; }
 
     .hoarding-notes::before {

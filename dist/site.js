@@ -41,15 +41,14 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 if (!reducedMotion.matches && 'IntersectionObserver' in window) {
   const revealObserver = new IntersectionObserver((entries) => {
-    for (const { target, isIntersecting } of entries) {
-      if (isIntersecting) {
-        target.classList.add('is-revealed');
-        revealObserver.unobserve(target);
-      }
+    for (const { target, isIntersecting, intersectionRatio } of entries) {
+      if (!isIntersecting || (target.hasAttribute('data-brush') && intersectionRatio < 0.75)) continue;
+      target.classList.add('is-revealed');
+      revealObserver.unobserve(target);
     }
-  }, { threshold: 0.14 });
+  }, { threshold: [0.14, 0.75] });
 
-  for (const element of document.querySelectorAll('[data-reveal], [data-brush="scroll"]')) {
+  for (const element of document.querySelectorAll('[data-reveal], [data-brush]')) {
     revealObserver.observe(element);
   }
 }
