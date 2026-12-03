@@ -141,12 +141,12 @@ em { font-weight: inherit; }
   position: absolute;
   inset: auto -.075em .035em -.065em;
   z-index: -1;
-  height: .43em;
+  height: .52em;
   pointer-events: none;
   transform: rotate(-1.7deg);
   background:
     repeating-linear-gradient(176deg, transparent 0 2px, #fff9e555 3px 4px, transparent 5px 8px),
-    linear-gradient(94deg, var(--brush-edge, #efbf748a), var(--brush-ink, #edbc6cbb) 16% 78%, var(--brush-edge, #efbf748a));
+    linear-gradient(94deg, var(--brush-edge, #efb55ca8), var(--brush-ink, #efb44cde) 16% 78%, var(--brush-edge, #efb55ca8));
   clip-path: polygon(
     0 43%, 4% 32%, 2% 25%, 11% 19%, 16% 24%, 23% 13%, 29% 17%,
     39% 9%, 47% 16%, 57% 10%, 65% 14%, 74% 6%, 82% 14%, 95% 8%,
@@ -672,23 +672,23 @@ em { font-weight: inherit; }
   --feature-bg: #edf0e5;
   --feature-art: #dbe3d2;
   --feature-border: #bfc9b6;
-  --brush-ink: #b3cb91cb;
-  --brush-edge: #afc88f86;
+  --brush-ink: #a8c57de0;
+  --brush-edge: #a8c57d9c;
 }
 .feature-recipe {
   --feature-bg: #f8eee2;
   --feature-art: #f0d3bb;
   --feature-border: #d7bba3;
   --feature-light: 83%;
-  --brush-ink: #edaa83b8;
-  --brush-edge: #eaaa856f;
+  --brush-ink: #eb9e6edb;
+  --brush-edge: #eaaa859d;
 }
 .feature-film {
   --feature-bg: #f0ecef;
   --feature-art: #dfd8e6;
   --feature-border: #cdc2d0;
-  --brush-ink: #c6afd7c9;
-  --brush-edge: #c6afd77a;
+  --brush-ink: #c1a3d8df;
+  --brush-edge: #c1a3d8a6;
 }
 
 .feature-inner {
@@ -749,8 +749,8 @@ em { font-weight: inherit; }
   overflow: clip;
   background: radial-gradient(ellipse at 79% 0%, #344b3f, transparent 72%), var(--green);
   color: var(--paper);
-  --brush-ink: #a35d3baf;
-  --brush-edge: #a35d3b70;
+  --brush-ink: #97502fef;
+  --brush-edge: #97502fa5;
 }
 .showcase-inner { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
 .showcase .eyebrow { color: #e2dfc9; }
@@ -893,27 +893,10 @@ em { font-weight: inherit; }
 
   .brush-mark::before { mask-size: 0 100%; }
 
+  .brush-mark[data-brush="intro"] { --brush-duration: .98s; }
+
   .brush-mark.is-revealed::before {
-    animation: brush-sweep .98s ease-in-out .12s both;
-  }
-
-  @supports (view-timeline-inset: 0 16%) and (animation-range: contain 0% contain 74%) {
-    .brush-mark[data-brush="scroll"] {
-      view-timeline-name: --brush-view;
-      view-timeline-inset: 0 var(--brush-inset, 16%);
-    }
-
-    .brush-mark[data-brush="scroll"]::before {
-      animation: brush-sweep auto linear both;
-      animation-timeline: --brush-view;
-      animation-range: contain 0% contain var(--brush-end, 74%);
-    }
-
-    /* The final heading has less room to travel before the footer. */
-    .assistant-copy {
-      --brush-inset: 0px;
-      --brush-end: min(74%, 14rem);
-    }
+    animation: brush-sweep var(--brush-duration, 1.45s) ease-in-out .18s both;
   }
 
   @supports (view-timeline-name: --hoarding-view) and (animation-range: entry 55% cover 56%) {

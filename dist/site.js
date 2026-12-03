@@ -42,7 +42,13 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 if (!reducedMotion.matches && 'IntersectionObserver' in window) {
   const revealObserver = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting, intersectionRatio } of entries) {
-      if (!isIntersecting || (target.hasAttribute('data-brush') && intersectionRatio < 0.75)) continue;
+      if (target.hasAttribute('data-brush')) {
+        if (!isIntersecting) target.classList.remove('is-revealed');
+        else if (intersectionRatio >= 0.75) target.classList.add('is-revealed');
+        continue;
+      }
+
+      if (!isIntersecting) continue;
       target.classList.add('is-revealed');
       revealObserver.unobserve(target);
     }
