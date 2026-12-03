@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f2e7">
+    <meta name="description" content="Videolarda gördüğün yerleri, tarifleri ve fikirleri kaydet. Needle ile onları ihtiyacın olduğunda yeniden bul.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Needle — Sonra bakarım dediklerini yeniden bul">
+    <meta property="og:description" content="Kaydettiğin yerler, tarifler ve fikirler elinin altında.">
+    <meta property="og:image" content="https://needle-website.moistdew.chatgpt.site/assets/paylasim.png">
+    <title>Needle — Sonra bakarım dediklerini yeniden bul</title>
+    <link rel="icon" href="assets/icon.png" type="image/png">
+    <link rel="preload" href="assets/instrument-serif.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="assets/instrument-serif-italic.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#icerik">İçeriğe geç</a>
+    <header class="site-header wrap">
+      <a class="brand" href="./" aria-label="Needle ana sayfa">
+        <img src="assets/needle-wordmark.png" width="89" height="31" alt="Needle">
+      </a>
+      <nav class="site-nav" aria-label="Ana menü">
+        <a href="#nasil-calisir">Nasıl çalışır?</a>
+        <a class="nav-button" href="#ekranlar">Uygulamayı keşfet</a>
+      </nav>
+    </header>
+    <main id="icerik">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pin-mark" aria-hidden="true"></span> Dijital keşif defterin</p>
+          <h1 id="hero-title"><span>“Sonra bakarım”</span><br>dediklerini<br><em>yeniden bul.</em></h1>
+          <p class="hero-description">Videolarda gördüğün yerleri, tarifleri ve fikirleri kaydet. Needle onları düzenler, sen de aradığında kolayca bulursun.</p>
+          <a class="button button-dark" href="#nasil-calisir">Nasıl çalışır?</a>
+        </div>
+        <figure class="hero-visual" aria-label="Needle’da kaydedilen yerler ve harita görünümü">
+          <div class="hero-grid" aria-hidden="true"></div>
+          <div class="map-print" aria-hidden="true">
+            <img src="assets/harita-detay.webp" width="800" height="1103" alt="" fetchpriority="high">
+          </div>
+          <span class="print-tape" aria-hidden="true"></span>
+          <div class="device hero-device" aria-hidden="true">
+            <img src="assets/kaydedilenler.webp" width="760" height="1463" alt="" fetchpriority="high">
+          </div>
+          <div class="field-note" aria-hidden="true">
+            <span class="pin-mark"></span>
+            <div><strong>Positano</strong><small>Kaydedilen yer</small></div>
+          </div>
+          <figcaption class="map-credit hero-credit"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></figcaption>
+        </figure>
+      </section>
+
+      <section class="journey wrap" id="nasil-calisir" aria-labelledby="journey-title">
+        <div class="journey-intro">
+          <h2 id="journey-title">Bir linkten <em>gezi planına.</em></h2>
+          <p>Positano’yu bir videoda gördün. Birkaç ay sonra İtalya’ya giderken adını hatırlaman gerekmez.</p>
+        </div>
+        <ol class="journey-steps">
+          <li>
+            <div class="step-art step-share" aria-hidden="true"><div class="link-ticket"><span class="play-mark"></span><span>Positano, İtalya</span></div></div>
+            <h3>Kaydet</h3>
+            <p>Videonun bağlantısını paylaş menüsünden Needle’a gönder.</p>
+          </li>
+          <li>
+            <div class="step-art step-sort" aria-hidden="true"><div class="filing-card"><span class="folder-mark"></span><span>İtalya gezisi</span></div></div>
+            <h3>Düzenle</h3>
+            <p>Needle linki analiz edip kategorisini çıkarır. İstersen kaydı kendi koleksiyonuna ekle.</p>
+          </li>
+          <li>
+            <div class="step-art step-find" aria-hidden="true"><div class="paper-map"><span class="map-pin"></span></div></div>
+            <h3>Yeniden bul</h3>
+            <p>Gezi planı yaparken kayıtlarını ara veya yerleri haritada aç.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="showcase" id="ekranlar" aria-labelledby="showcase-title">
+        <div class="showcase-inner wrap">
+          <div class="showcase-copy">
+            <p class="eyebrow"><span class="pin-mark" aria-hidden="true"></span> Needle’ın içinden</p>
+            <h2 id="showcase-title">Kayıtların <em>elinin altında.</em></h2>
+            <div class="screen-tabs" role="tablist" aria-label="Uygulama ekranları">
+              <button id="tab-saved" type="button" role="tab" aria-controls="panel-saved" aria-selected="true">Kaydedilenler</button>
+              <button id="tab-collections" type="button" role="tab" aria-controls="panel-collections" aria-selected="false" tabindex="-1">Koleksiyonlar</button>
+              <button id="tab-map" type="button" role="tab" aria-controls="panel-map" aria-selected="false" tabindex="-1">Harita</button>
+            </div>
+          </div>
+          <div class="screen-gallery">
+            <div class="screen-panel" id="panel-saved" role="tabpanel" aria-labelledby="tab-saved" tabindex="0">
+              <p>Yerler, tarifler ve diğer kayıtların kategorilerine göre bir arada.</p>
+              <div class="device preview-device"><img src="assets/kaydedilenler.webp" width="760" height="1463" loading="lazy" alt="Needle Kaydedilenler ekranında kategori filtreleri ve yer kartları"></div>
+            </div>
+            <div class="screen-panel" id="panel-collections" role="tabpanel" aria-labelledby="tab-collections" tabindex="0" hidden>
+              <p>Bir seyahat, tarif listesi veya hafta sonu planı için kendi koleksiyonunu oluştur.</p>
+              <div class="device preview-device"><img src="assets/koleksiyonlar.webp" width="760" height="1465" loading="lazy" alt="Needle profilindeki koleksiyonlar ve kategori tercihleri"></div>
+            </div>
+            <div class="screen-panel" id="panel-map" role="tabpanel" aria-labelledby="tab-map" tabindex="0" hidden>
+              <p>Kaydettiğin yerleri haritada keşfet ve birbirlerine ne kadar yakın olduklarını gör.</p>
+              <figure class="gallery-map">
+                <div class="device preview-device"><img src="assets/harita.webp" width="760" height="1456" loading="lazy" alt="Needle Harita ekranında Avrupa’daki kayıt işaretleri"></div>
+                <figcaption class="map-credit"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="assistant wrap" aria-labelledby="assistant-title">
+        <div class="assistant-art">
+          <div class="assistant-paper" aria-hidden="true"></div>
+          <div class="device assistant-device"><img src="assets/asistan.webp" width="760" height="1450" loading="lazy" alt="Needle Asistan Almanya için kaydedilmiş iki gezi önerisini gösteriyor"></div>
+        </div>
+        <div class="assistant-copy">
+          <p class="eyebrow"><span class="pin-mark" aria-hidden="true"></span> Needle Asistan</p>
+          <h2 id="assistant-title">Almanya’da nereleri <em>kaydetmiştim?</em></h2>
+          <p>Bir şehir veya ülke yaz. Asistan, gezi planına uygun yerleri kendi kayıtlarının arasından getirir.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <a class="brand" href="./" aria-label="Needle ana sayfa"><img src="assets/needle-wordmark.png" width="89" height="31" alt="Needle"></a>
+        <nav aria-label="Alt menü">
+          <a href="privacy/">Gizlilik</a>
+          <a href="terms/">Kullanım koşulları</a>
+          <a href="contact/">İletişim</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
