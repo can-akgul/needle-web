@@ -1,6 +1,10 @@
-# Needle website
+# Needle Web
 
-The standalone Needle website. Product screenshots show the Turkish app.
+Needle is a mobile bookmarking app for social media links and screenshots. It organizes saves and extracts useful details, such as workout sets and reps, recipe ingredients and steps, or the title and synopsis of a film. Saved places can also be explored on a map.
+
+The application and backend are maintained in a private repository. The marketing website was moved here as a standalone public project so its source can be shared and maintained independently.
+
+This repository contains the English landing page, product illustrations and screenshots, privacy policy, terms, and contact page. The screenshots show the Turkish app.
 
 ## Run locally
 
