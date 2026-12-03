@@ -334,7 +334,8 @@ em { font-weight: inherit; }
   grid-column: 1;
   grid-row: 1;
   position: relative;
-  min-height: clamp(194px, 22vw, 270px);
+  container-type: inline-size;
+  min-height: clamp(234px, 22vw, 270px);
   border: 1px solid #cec2ab;
   border-radius: 4px;
   background: radial-gradient(circle, #694f3237 1px, transparent 1.3px) center / 16px 16px, #eae0cd;
@@ -356,10 +357,24 @@ em { font-weight: inherit; }
   white-space: nowrap;
 }
 
-.note-reel { top: 17%; left: 13%; background: #fdf7eb; transform: rotate(-12deg); }
-.note-photo { top: 40%; right: 10%; background: #e4ead9; transform: rotate(9deg); }
-.note-chat { bottom: 14%; left: 22%; background: #f1dbca; transform: rotate(-4deg); }
+.note-tiktok { top: 17%; left: 8%; background: #fdf7eb; transform: rotate(-12deg); }
+.note-instagram { top: 11%; right: 15%; background: #f3dcd1; transform: rotate(9deg); }
+.note-youtube { top: 44%; left: 28%; background: #f5e5be; transform: rotate(7deg); }
+.note-x { top: 42%; right: 5%; background: #e4e0eb; transform: rotate(-9deg); }
+.note-photo { bottom: 11%; left: 8%; background: #e4ead9; transform: rotate(8deg); }
+.note-chat { bottom: 9%; right: 17%; background: #f1dbca; transform: rotate(-5deg); }
 .hoarding-note .capture-mark, .hoarding-note .input-symbol { color: var(--rust); }
+
+@container (max-width: 440px) {
+  .hoarding-note { min-width: 0; padding: .55rem .62rem; gap: .42rem; font-size: .8125rem; }
+  .hoarding-note img { width: 16px; height: 16px; }
+  .note-tiktok { top: 13%; left: 7%; }
+  .note-instagram { top: 19%; right: 7%; }
+  .note-youtube { top: 41%; left: 10%; }
+  .note-x { top: 48%; right: 8%; }
+  .note-photo { bottom: 11%; left: 7%; }
+  .note-chat { bottom: 7%; right: 7%; }
+}
 
 .input-symbol { width: 24px; height: 22px; color: var(--rust); }
 
@@ -781,7 +796,4 @@ em { font-weight: inherit; }
   .platform-marks li { width: 29px; height: 30px; }
   .flow-destination { min-height: 32px; padding-inline: .5rem; }
   .flow-destination img { width: 48px; }
-  .note-reel { left: 7%; }
-  .note-photo { right: 5%; }
-  .note-chat { left: 14%; }
 }
