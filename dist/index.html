@@ -1,15 +1,17 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f7f2e7">
-    <meta name="description" content="Sosyal medya linklerini ve ekran görüntülerini kaydet. Needle tariflerin, antrenmanların ve film önerilerinin ayrıntılarını çıkarır.">
+    <meta name="description" content="Save social media links and screenshots in Needle. Find the recipes, workouts, films, and places you wanted to come back to.">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Needle — Sonra bakarım dediklerini yeniden bul">
-    <meta property="og:description" content="Tarifler, antrenmanlar, filmler ve yerler. Linklerini ve ekran görüntülerini Needle’a kaydet.">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Needle — Saved for later. Found when you need it.">
+    <meta property="og:description" content="Save social links and screenshots. Find the recipes, workouts, films, and places worth coming back to.">
     <meta property="og:image" content="https://needle-website.moistdew.chatgpt.site/assets/paylasim.png">
-    <title>Needle — Sonra bakarım dediklerini yeniden bul</title>
+    <meta property="og:image:alt" content="Needle with illustrations of a recipe, a workout, and film">
+    <title>Needle — Saved for later. Found when you need it.</title>
     <link rel="icon" href="assets/icon.png" type="image/png">
     <link rel="preload" href="assets/instrument-serif.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="assets/instrument-serif-italic.ttf" as="font" type="font/ttf" crossorigin>
@@ -17,32 +19,35 @@
     <script src="site.js" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#icerik">İçeriğe geç</a>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header wrap">
-      <a class="brand" href="./" aria-label="Needle ana sayfa">
+      <a class="brand" href="./" aria-label="Needle home">
         <img src="assets/needle-wordmark.png" width="89" height="31" alt="Needle">
       </a>
-      <nav class="site-nav" aria-label="Ana menü">
-        <a href="#nasil-calisir">Nasıl çalışır?</a>
-        <a class="nav-button" href="#ekranlar">Uygulamayı keşfet</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="#use-cases">Use cases</a>
+        <a class="nav-button" href="#app-screens">Explore the app</a>
       </nav>
     </header>
-    <main id="icerik">
+    <main id="main-content">
       <section class="hero wrap" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="pin-mark" aria-hidden="true"></span> Dijital keşif defterin</p>
-          <h1 id="hero-title"><span>“Sonra bakarım”</span><br>dediklerini<br><em>yeniden bul.</em></h1>
-          <p class="hero-description">Bir antrenman videosu, deneyeceğin bir tarif, izleyeceğin bir film. Linki paylaş veya ekran görüntüsü yükle. Ayrıntılarını Needle çıkarsın.</p>
-          <div class="hero-inputs">
-            <ul class="platform-marks" aria-label="Sosyal medya linkleri">
-              <li><img src="assets/instagram.svg" width="17" height="17" alt="Instagram" title="Instagram"></li>
+          <p class="eyebrow"><span class="pin-mark" aria-hidden="true"></span> Your digital scrapbook</p>
+          <h1 id="hero-title"><span>Saved for later.</span><br>Found when<br><em>you need it.</em></h1>
+          <p class="hero-description">A workout to try, a recipe to make, a film to watch. Send Needle the link or a screenshot. It picks out the details so you can find them later.</p>
+          <figure class="save-flow" role="img" aria-label="Save TikTok, Instagram, YouTube and X links, or screenshots, to Needle">
+            <ul class="platform-marks" aria-hidden="true">
               <li><img src="assets/tiktok.svg" width="17" height="17" alt="TikTok" title="TikTok"></li>
+              <li><img src="assets/instagram.svg" width="17" height="17" alt="Instagram" title="Instagram"></li>
               <li><img src="assets/youtube.svg" width="18" height="18" alt="YouTube" title="YouTube"></li>
               <li><img src="assets/x.svg" width="16" height="16" alt="X" title="X"></li>
+              <li class="flow-screenshot" title="Screenshot"><span class="capture-mark"></span><span class="capture-center"></span></li>
             </ul>
-            <span class="screenshot-source"><span class="capture-mark" aria-hidden="true"></span>Ekran görüntüsü</span>
-          </div>
-          <a class="button button-dark" href="#nasil-calisir">Nasıl çalışır?</a>
+            <span class="flow-arrow" aria-hidden="true"></span>
+            <div class="flow-destination" aria-hidden="true"><img src="assets/needle-wordmark.png" width="57" height="20" alt=""></div>
+          </figure>
+          <a class="button button-dark" href="#how-it-works">How it works</a>
         </div>
         <figure class="hero-visual">
           <div class="hero-grid" aria-hidden="true"></div>
@@ -51,83 +56,179 @@
           </div>
           <span class="print-tape" aria-hidden="true"></span>
           <div class="device hero-device">
-            <img src="assets/kaydedilenler.webp" width="760" height="1463" alt="Needle’ın kaydedilen içerikleri kategoriye göre gösteren uygulama ekranı" fetchpriority="high">
+            <img src="assets/kaydedilenler.webp" width="760" height="1463" alt="Needle’s saved library with category filters and saved places" fetchpriority="high">
           </div>
         </figure>
       </section>
 
-      <section class="intake wrap" id="nasil-calisir" aria-labelledby="intake-title">
-        <h2 id="intake-title">Linki paylaş.<br><em>Ekranı yakala.</em></h2>
-        <div class="intake-options">
-          <article class="intake-option intake-link">
-            <span class="input-symbol link-symbol" aria-hidden="true"></span>
-            <h3>Sosyal medya linki</h3>
-            <p>Instagram, TikTok, YouTube veya X’te gördüğün bir videoyu paylaş menüsünden Needle’a gönder.</p>
-          </article>
-          <article class="intake-option intake-screen">
-            <span class="input-symbol capture-mark" aria-hidden="true"></span>
-            <h3>Ekran görüntüsü</h3>
-            <p>Galerinden bir ekran görüntüsü yükle. Needle görseldeki içeriği analiz edip kaydeder.</p>
-          </article>
+      <section class="hoarding wrap" aria-labelledby="hoarding-title">
+        <div class="hoarding-copy">
+          <h2 id="hoarding-title">Digital <em>hoarding.</em></h2>
+          <p>A saved reel here, a screenshot there, a workout link in a group chat. Before long, you’re looking in three places for the one thing you wanted to try.</p>
+          <p>Needle puts those saves in one place, with the useful details ready when you come back.</p>
+        </div>
+        <div class="hoarding-notes" aria-hidden="true">
+          <div class="hoarding-note note-reel"><img src="assets/tiktok.svg" width="18" height="18" alt=""> Saved reel</div>
+          <div class="hoarding-note note-photo"><span class="capture-mark"></span> Camera roll</div>
+          <div class="hoarding-note note-chat"><span class="input-symbol link-symbol"></span> Link in a chat</div>
         </div>
       </section>
 
-      <section class="categories wrap" aria-labelledby="categories-title">
-        <div class="categories-intro">
-          <h2 id="categories-title">Kaydın içinde<br><em>ne var?</em></h2>
-          <p>Needle yapay zekâyla içeriğin kategorisini ve önemli ayrıntılarını çıkarır. Tekrar açtığında aradığın bilgi elinin altında olur.</p>
+      <section class="workflow wrap" id="how-it-works" aria-labelledby="workflow-title">
+        <div class="section-intro">
+          <h2 id="workflow-title">From a scroll <em>to a save.</em></h2>
+          <p>Follow a recipe video from your feed to a recipe you can pull up at the stove.</p>
         </div>
-        <div class="category-grid">
-          <article class="category-card category-workout">
-            <img src="assets/antrenman.webp" width="512" height="880" loading="lazy" alt="">
-            <div class="category-text">
-              <h3>Antrenman</h3>
-              <p>Videoda verilen hareketleri, setleri ve tekrarları kaydın içinde bul.</p>
+        <ol class="workflow-steps" role="list">
+          <li class="workflow-step">
+            <div class="workflow-visual workflow-post" aria-hidden="true">
+              <img src="assets/tarif.webp" width="512" height="880" loading="lazy" alt="">
+              <span class="post-source"><img src="assets/tiktok.svg" width="16" height="16" alt=""> TikTok</span>
             </div>
-          </article>
-          <article class="category-card category-recipe">
-            <img src="assets/tarif.webp" width="512" height="880" loading="lazy" alt="">
-            <div class="category-text">
-              <h3>Tarif</h3>
-              <p>Malzemelere ve yapılış adımlarına mutfakta tek bir kayıttan dön.</p>
+            <div class="workflow-text">
+              <h3>Find something</h3>
+              <p>Spot a recipe, a workout, or a film recommendation in your feed.</p>
             </div>
-          </article>
-          <article class="category-card category-film">
-            <img src="assets/film.webp" width="512" height="880" loading="lazy" alt="">
-            <div class="category-text">
-              <h3>Film ve dizi</h3>
-              <p>Bir sahne ya da öneri kaydet. Needle yapımın adını ve konusunu çıkarmaya çalışır.</p>
+          </li>
+          <li class="workflow-step">
+            <div class="workflow-visual workflow-share" aria-hidden="true">
+              <span class="workflow-share-label"><span class="share-symbol"></span> Share</span>
             </div>
-          </article>
+            <div class="workflow-text">
+              <h3>Tap Share</h3>
+              <p>Open the share menu on the video you want to keep.</p>
+            </div>
+          </li>
+          <li class="workflow-step">
+            <div class="workflow-visual workflow-needle" aria-hidden="true">
+              <div class="workflow-needle-target"><img src="assets/needle-wordmark.png" width="82" height="29" alt=""></div>
+            </div>
+            <div class="workflow-text">
+              <h3>Choose Needle</h3>
+              <p>Pick Needle from the share menu to send the link.</p>
+            </div>
+          </li>
+          <li class="workflow-step">
+            <div class="workflow-visual workflow-extract" aria-hidden="true">
+              <div class="extract-fields"><span>Recipe title</span><span>Ingredients</span><span>Cooking steps</span></div>
+            </div>
+            <div class="workflow-text">
+              <h3>AI extracts the details</h3>
+              <p>Needle reads the content and picks out what’s useful.</p>
+            </div>
+          </li>
+          <li class="workflow-step">
+            <div class="workflow-visual workflow-saved" aria-hidden="true">
+              <div class="workflow-result"><small>Recipe</small><strong>Tomato &amp; basil rigatoni</strong><span>Ingredients · Steps</span></div>
+            </div>
+            <div class="workflow-text">
+              <h3>Find it in your library</h3>
+              <p>Open the organized save when you’re ready to use it.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="workflow-screenshot">
+          <span class="capture-mark" aria-hidden="true"></span>
+          <p><strong>Have a screenshot?</strong> Upload it from your camera roll. Needle can analyze images too.</p>
         </div>
       </section>
 
-      <section class="showcase" id="ekranlar" aria-labelledby="showcase-title">
+      <section class="use-cases" id="use-cases" aria-label="What you can save">
+        <article class="feature feature-workout">
+          <div class="feature-inner wrap">
+            <figure class="feature-art"><img src="assets/antrenman.webp" width="512" height="880" loading="lazy" alt="Illustration of a person exercising with a dumbbell"></figure>
+            <div class="feature-copy">
+              <h2>Workouts.</h2>
+              <p>Save the clip you want to try next time you train. Pull up the movements, sets, and reps mentioned in the video.</p>
+              <div class="example-save">
+                <p class="example-label">Example workout save</p>
+                <h3>Dumbbell upper-body workout</h3>
+                <dl class="example-details">
+                  <div><dt>Dumbbell press</dt><dd>3 sets · 10 reps</dd></div>
+                  <div><dt>One-arm row</dt><dd>3 sets · 12 reps</dd></div>
+                  <div><dt>Lateral raise</dt><dd>3 sets · 15 reps</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature feature-recipe">
+          <div class="feature-inner wrap">
+            <figure class="feature-art"><img src="assets/tarif.webp" width="512" height="880" loading="lazy" alt="Illustration of tomato pasta with basil and a fork"></figure>
+            <div class="feature-copy">
+              <h2>Recipes.</h2>
+              <p>Save a cooking reel or a recipe screenshot. Find the ingredients at the store and open the steps when you’re ready to cook.</p>
+              <div class="example-save">
+                <p class="example-label">Example recipe save</p>
+                <h3>Tomato &amp; basil rigatoni</h3>
+                <dl class="example-details recipe-details">
+                  <div><dt>Ingredients</dt><dd>Rigatoni, tomatoes, garlic, and basil</dd></div>
+                  <div><dt>Method</dt><dd>Soften the tomatoes and garlic. Toss with the pasta, then finish with basil.</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature feature-film">
+          <div class="feature-inner wrap">
+            <figure class="feature-art"><img src="assets/film.webp" width="512" height="880" loading="lazy" alt="Illustration of a film reel and cinema ticket"></figure>
+            <div class="feature-copy">
+              <h2>Film &amp; TV.</h2>
+              <p>Save a clip, a poster, or a recommendation. Needle looks for the title and a short synopsis so you can find it on movie night.</p>
+              <div class="example-save">
+                <p class="example-label">Example film save</p>
+                <h3>Before Sunrise</h3>
+                <dl class="example-details recipe-details">
+                  <div><dt>Category</dt><dd>Film</dd></div>
+                  <div><dt>Synopsis</dt><dd>Two travelers meet on a train and spend a night walking through Vienna.</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="showcase" id="app-screens" aria-labelledby="showcase-title">
         <div class="showcase-inner wrap">
           <div class="showcase-copy">
-            <p class="eyebrow"><span class="pin-mark" aria-hidden="true"></span> Needle’ın içinden</p>
-            <h2 id="showcase-title">Kayıtların <em>elinin altında.</em></h2>
-            <div class="screen-tabs" role="tablist" aria-label="Uygulama ekranları">
-              <button id="tab-saved" type="button" role="tab" aria-controls="panel-saved" aria-selected="true">Kaydedilenler</button>
-              <button id="tab-collections" type="button" role="tab" aria-controls="panel-collections" aria-selected="false" tabindex="-1">Koleksiyonlar</button>
-              <button id="tab-map" type="button" role="tab" aria-controls="panel-map" aria-selected="false" tabindex="-1">Harita</button>
+            <p class="eyebrow"><span class="pin-mark" aria-hidden="true"></span> Inside Needle</p>
+            <h2 id="showcase-title">Your saves <em>within reach.</em></h2>
+            <p class="showcase-summary">Browse by category, create a collection, or see where your saved places are.</p>
+            <div class="screen-tabs" role="tablist" aria-label="App screens">
+              <button id="tab-saved" type="button" role="tab" aria-controls="panel-saved" aria-selected="true">Saved</button>
+              <button id="tab-collections" type="button" role="tab" aria-controls="panel-collections" aria-selected="false" tabindex="-1">Collections</button>
+              <button id="tab-map" type="button" role="tab" aria-controls="panel-map" aria-selected="false" tabindex="-1">Map</button>
             </div>
+            <p class="screen-language">Screenshots from the Turkish app.</p>
           </div>
           <div class="screen-gallery">
             <div class="screen-panel" id="panel-saved" role="tabpanel" aria-labelledby="tab-saved" tabindex="0">
-              <p>Tarifler, antrenmanlar, filmler ve yerler kategorilerine göre bir arada.</p>
-              <div class="device preview-device"><img src="assets/kaydedilenler.webp" width="760" height="1463" loading="lazy" alt="Needle Kaydedilenler ekranında kategori filtreleri ve yer kartları"></div>
+              <div class="device preview-device"><img src="assets/kaydedilenler.webp" width="760" height="1463" loading="lazy" alt="Needle’s Saved screen with category filters and place cards"></div>
+              <div class="screen-insight">
+                <h3>Saved library</h3>
+                <p>Jump straight to recipes, workouts, films, and places by category.</p>
+                <div class="library-note"><small>Saved from TikTok</small><strong>Positano</strong></div>
+              </div>
             </div>
             <div class="screen-panel" id="panel-collections" role="tabpanel" aria-labelledby="tab-collections" tabindex="0" hidden>
-              <p>Bir seyahat, tarif listesi veya hafta sonu planı için kendi koleksiyonunu oluştur.</p>
-              <div class="device preview-device"><img src="assets/koleksiyonlar.webp" width="760" height="1465" loading="lazy" alt="Needle profilindeki koleksiyonlar ve kategori tercihleri"></div>
+              <div class="device preview-device"><img src="assets/koleksiyonlar.webp" width="760" height="1465" loading="lazy" alt="Collections and category preferences in the Needle profile"></div>
+              <div class="screen-insight">
+                <h3>Collections</h3>
+                <p>Group what you save around a trip, a routine, or a weekend plan.</p>
+                <div class="library-note"><small>Collection</small><strong>Gym</strong></div>
+              </div>
             </div>
             <div class="screen-panel" id="panel-map" role="tabpanel" aria-labelledby="tab-map" tabindex="0" hidden>
-              <p>Kaydettiğin yerleri haritada keşfet ve birbirlerine ne kadar yakın olduklarını gör.</p>
               <figure class="gallery-map">
-                <div class="device preview-device"><img src="assets/harita.webp" width="760" height="1456" loading="lazy" alt="Needle Harita ekranında Avrupa’daki kayıt işaretleri"></div>
+                <div class="device preview-device"><img src="assets/harita.webp" width="760" height="1456" loading="lazy" alt="Needle’s map with saved places across Europe"></div>
                 <figcaption class="map-credit"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></figcaption>
               </figure>
+              <div class="screen-insight">
+                <h3>Places on a map</h3>
+                <p>See which saved spots are close together when you’re planning a day out.</p>
+              </div>
             </div>
           </div>
         </div>
@@ -136,22 +237,22 @@
       <section class="assistant wrap" aria-labelledby="assistant-title">
         <div class="assistant-art">
           <div class="assistant-paper" aria-hidden="true"></div>
-          <div class="device assistant-device"><img src="assets/asistan.webp" width="760" height="1450" loading="lazy" alt="Needle Asistan Almanya için kaydedilmiş iki gezi önerisini gösteriyor"></div>
+          <div class="device assistant-device"><img src="assets/asistan.webp" width="760" height="1450" loading="lazy" alt="Needle Assistant showing two previously saved places in Germany"></div>
         </div>
         <div class="assistant-copy">
-          <p class="eyebrow"><span class="pin-mark" aria-hidden="true"></span> Needle Asistan</p>
-          <h2 id="assistant-title">Almanya’da nereleri <em>kaydetmiştim?</em></h2>
-          <p>Bir şehir veya ülke yaz. Asistan, gezi planına uygun yerleri kendi kayıtlarının arasından getirir.</p>
+          <p class="eyebrow"><span class="pin-mark" aria-hidden="true"></span> Needle Assistant</p>
+          <h2 id="assistant-title">What did I save <em>in Germany?</em></h2>
+          <p>Enter a city or country. The assistant finds places from your own saves for your next trip.</p>
         </div>
       </section>
     </main>
     <footer class="site-footer">
       <div class="wrap footer-inner">
-        <a class="brand" href="./" aria-label="Needle ana sayfa"><img src="assets/needle-wordmark.png" width="89" height="31" alt="Needle"></a>
-        <nav aria-label="Alt menü">
-          <a href="privacy/">Gizlilik</a>
-          <a href="terms/">Kullanım koşulları</a>
-          <a href="contact/">İletişim</a>
+        <a class="brand" href="./" aria-label="Needle home"><img src="assets/needle-wordmark.png" width="89" height="31" alt="Needle"></a>
+        <nav aria-label="Footer navigation">
+          <a href="privacy/">Privacy</a>
+          <a href="terms/">Terms</a>
+          <a href="contact/">Contact</a>
         </nav>
       </div>
     </footer>
