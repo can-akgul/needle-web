@@ -39,6 +39,82 @@ for (const [index, tab] of tabs.entries()) {
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+const hoardingBoard = document.querySelector('.hoarding-notes');
+
+if (hoardingBoard) {
+  const replayButton = document.querySelector('.hoarding-replay');
+  const library = hoardingBoard.querySelector('.hoarding-library');
+
+  function setHoardingStage(stage) {
+    hoardingBoard.dataset.stage = stage;
+    if (stage === 'scattered') replayButton.textContent = 'Organize saves';
+    else if (reducedMotion.matches) replayButton.textContent = 'Show scattered saves';
+    else replayButton.textContent = 'Replay animation';
+  }
+
+  setHoardingStage(reducedMotion.matches ? 'organized' : 'scattered');
+  replayButton.hidden = false;
+
+  replayButton.addEventListener('click', () => {
+    if (reducedMotion.matches) {
+      setHoardingStage(hoardingBoard.dataset.stage === 'organized' ? 'scattered' : 'organized');
+      return;
+    }
+
+    if (hoardingBoard.dataset.stage === 'playing') {
+      for (const animation of hoardingBoard.getAnimations({ subtree: true })) animation.currentTime = 0;
+    } else {
+      setHoardingStage('playing');
+    }
+  });
+
+  library.addEventListener('animationend', (event) => {
+    if (event.animationName === 'reveal-library') setHoardingStage('organized');
+  });
+
+  reducedMotion.addEventListener('change', () => setHoardingStage('organized'));
+
+  if ('IntersectionObserver' in window) {
+    const hoardingObserver = new IntersectionObserver((entries) => {
+      const { intersectionRatio } = entries.at(-1);
+      hoardingBoard.toggleAttribute('data-paused', intersectionRatio < 0.4);
+
+      if (!reducedMotion.matches && intersectionRatio >= 0.65 && hoardingBoard.dataset.stage === 'scattered') {
+        setHoardingStage('playing');
+      }
+    }, { threshold: [0.4, 0.65] });
+
+    hoardingObserver.observe(hoardingBoard);
+  }
+}
+
+const workflowSteps = document.querySelector('.workflow-steps');
+
+if (workflowSteps) {
+  const shareButton = workflowSteps.querySelector('.workflow-share-label');
+  const needleButton = workflowSteps.querySelector('.workflow-needle-target');
+  const feedback = workflowSteps.querySelector('.workflow-feedback');
+
+  function setWorkflowStage(stage) {
+    workflowSteps.dataset.stage = stage;
+    shareButton.setAttribute('aria-pressed', String(stage === 'sharing'));
+    needleButton.disabled = stage === 'ready';
+    needleButton.setAttribute('aria-disabled', String(stage === 'saved'));
+    feedback.textContent = stage === 'saved' ? 'Recipe saved' : '';
+  }
+
+  setWorkflowStage('ready');
+  shareButton.disabled = false;
+
+  shareButton.addEventListener('click', () => {
+    setWorkflowStage(workflowSteps.dataset.stage === 'sharing' ? 'ready' : 'sharing');
+  });
+
+  needleButton.addEventListener('click', () => {
+    if (workflowSteps.dataset.stage === 'sharing') setWorkflowStage('saved');
+  });
+}
+
 if (!reducedMotion.matches && 'IntersectionObserver' in window) {
   const revealObserver = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting, intersectionRatio } of entries) {

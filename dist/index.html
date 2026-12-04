@@ -67,28 +67,31 @@
           <p>A saved reel here, a screenshot there, a workout link in a group chat. Before long, you’re searching across apps for the one thing you wanted to try.</p>
           <p>Needle puts those saves in one place, with the useful details ready when you come back.</p>
         </div>
-        <div class="hoarding-notes" aria-hidden="true">
-          <div class="hoarding-note note-tiktok" title="TikTok"><img src="assets/tiktok.svg" width="18" height="18" alt=""> Workout clip</div>
-          <div class="hoarding-note note-instagram" title="Instagram"><img src="assets/instagram.svg" width="18" height="18" alt=""> Saved reel</div>
-          <div class="hoarding-note note-youtube" title="YouTube"><img src="assets/youtube.svg" width="18" height="18" alt=""> Recipe video</div>
-          <div class="hoarding-note note-x" title="X"><img src="assets/x.svg" width="17" height="17" alt=""> Film tip</div>
-          <div class="hoarding-note note-photo"><span class="capture-mark"></span> Camera roll</div>
-          <div class="hoarding-note note-chat"><span class="input-symbol link-symbol"></span> Link in a chat</div>
-          <div class="hoarding-library">
-            <div class="hoarding-library-header"><img src="assets/needle-wordmark.png" width="59" height="21" alt=""><span>Saved library</span></div>
-            <ul class="hoarding-library-saves">
-              <li><span>Upper-body workout</span><small>Workout</small></li>
-              <li><span>Tomato &amp; basil rigatoni</span><small>Recipe</small></li>
-              <li><span>Weekend watchlist</span><small>Film</small></li>
-            </ul>
+        <div class="hoarding-demo">
+          <div class="hoarding-notes" id="hoarding-board" role="img" aria-label="Scattered links and screenshots come together in a Needle library of workouts, recipes, and films">
+            <div class="hoarding-note note-tiktok" title="TikTok"><img src="assets/tiktok.svg" width="18" height="18" alt=""> Workout clip</div>
+            <div class="hoarding-note note-instagram" title="Instagram"><img src="assets/instagram.svg" width="18" height="18" alt=""> Saved reel</div>
+            <div class="hoarding-note note-youtube" title="YouTube"><img src="assets/youtube.svg" width="18" height="18" alt=""> Recipe video</div>
+            <div class="hoarding-note note-x" title="X"><img src="assets/x.svg" width="17" height="17" alt=""> Film tip</div>
+            <div class="hoarding-note note-photo"><span class="capture-mark"></span> Camera roll</div>
+            <div class="hoarding-note note-chat"><span class="input-symbol link-symbol"></span> Link in a chat</div>
+            <div class="hoarding-library">
+              <div class="hoarding-library-header"><img src="assets/needle-wordmark.png" width="59" height="21" alt=""><span>Saved library</span></div>
+              <ul class="hoarding-library-saves">
+                <li><span>Upper-body workout</span><small>Workout</small></li>
+                <li><span>Tomato &amp; basil rigatoni</span><small>Recipe</small></li>
+                <li><span>Weekend watchlist</span><small>Film</small></li>
+              </ul>
+            </div>
           </div>
+          <button class="hoarding-replay" type="button" aria-controls="hoarding-board" hidden>Organize saves</button>
         </div>
       </section>
 
       <section class="workflow wrap" id="how-it-works" aria-labelledby="workflow-title">
         <div class="section-intro">
           <h2 id="workflow-title">From a scroll <em class="brush-mark" data-brush="scroll">to a save.</em></h2>
-          <p>Follow a recipe video from your feed to a recipe you can pull up at the stove.</p>
+          <p>Tap Share and choose Needle to try saving a recipe from your feed.</p>
         </div>
         <ol class="workflow-steps" role="list">
           <li class="workflow-step" data-reveal>
@@ -102,8 +105,8 @@
             </div>
           </li>
           <li class="workflow-step" data-reveal>
-            <div class="workflow-visual workflow-share" aria-hidden="true">
-              <span class="workflow-share-label"><span class="share-symbol"></span> Share</span>
+            <div class="workflow-visual workflow-share">
+              <button class="workflow-share-label" type="button" aria-pressed="false" disabled><span class="share-symbol" aria-hidden="true"></span> Share</button>
             </div>
             <div class="workflow-text">
               <h3>Tap Share</h3>
@@ -111,8 +114,9 @@
             </div>
           </li>
           <li class="workflow-step" data-reveal>
-            <div class="workflow-visual workflow-needle" aria-hidden="true">
-              <div class="workflow-needle-target"><img src="assets/needle-wordmark.png" width="82" height="29" alt=""></div>
+            <div class="workflow-visual workflow-needle">
+              <button class="workflow-needle-target" type="button" aria-label="Save the sample recipe to Needle" disabled><img src="assets/needle-wordmark.png" width="82" height="29" alt=""></button>
+              <p class="workflow-feedback" role="status"></p>
             </div>
             <div class="workflow-text">
               <h3>Choose Needle</h3>
@@ -173,8 +177,18 @@
               <div class="example-save">
                 <p class="example-label">Example recipe save</p>
                 <h3>Tomato &amp; basil rigatoni</h3>
+                <div class="recipe-checklist">
+                  <fieldset>
+                    <legend>Ingredients</legend>
+                    <div class="recipe-ingredients">
+                      <label><input type="checkbox"><span>Rigatoni</span></label>
+                      <label><input type="checkbox"><span>Tomatoes</span></label>
+                      <label><input type="checkbox"><span>Garlic</span></label>
+                      <label><input type="checkbox"><span>Basil</span></label>
+                    </div>
+                  </fieldset>
+                </div>
                 <dl class="example-details recipe-details">
-                  <div><dt>Ingredients</dt><dd>Rigatoni, tomatoes, garlic, and basil</dd></div>
                   <div><dt>Method</dt><dd>Soften the tomatoes and garlic. Toss with the pasta, then finish with basil.</dd></div>
                 </dl>
               </div>

@@ -383,9 +383,9 @@ em { font-weight: inherit; }
 
 .hoarding-copy p + p { margin-top: .68rem; }
 
+.hoarding-demo { grid-column: 1; grid-row: 1; }
+
 .hoarding-notes {
-  grid-column: 1;
-  grid-row: 1;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -398,6 +398,32 @@ em { font-weight: inherit; }
     linear-gradient(140deg, #f1e8d7, #e5dac3);
   box-shadow: inset 0 0 28px #6245270f, var(--paper-shadow);
 }
+
+.hoarding-notes::before {
+  content: "";
+  position: absolute;
+  inset: 15% 9%;
+  border: 2px dashed #a35738a8;
+  border-radius: 50%;
+  transform: rotate(-12deg);
+  opacity: 0;
+}
+
+.hoarding-replay {
+  display: block;
+  margin: .5rem 0 0 auto;
+  min-height: 44px;
+  padding: .35rem .75rem;
+  border: 1px solid #c1ad97;
+  border-radius: 999px;
+  background: #fbf5e9;
+  color: var(--rust);
+  cursor: pointer;
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.hoarding-replay:is(:hover, :focus-visible) { background: #f1e6d5; border-color: var(--rust); }
 
 .hoarding-note {
   position: absolute;
@@ -439,7 +465,7 @@ em { font-weight: inherit; }
 }
 
 .hoarding-library {
-  display: none;
+  opacity: 0;
   position: absolute;
   z-index: 2;
   inset: 50% auto auto 50%;
@@ -491,6 +517,10 @@ em { font-weight: inherit; }
 
 .hoarding-library-saves li:nth-child(2) small { color: #6c3d23; background: #f4e1c6; }
 .hoarding-library-saves li:nth-child(3) small { color: #493b54; background: #eae3ec; }
+
+.hoarding-notes[data-stage="organized"] .hoarding-note { visibility: hidden; }
+.hoarding-notes[data-stage="organized"]::before,
+.hoarding-notes[data-stage="organized"] .hoarding-library { opacity: 1; }
 
 .input-symbol { width: 24px; height: 22px; color: var(--rust); }
 
@@ -583,6 +613,7 @@ em { font-weight: inherit; }
   display: flex;
   align-items: center;
   gap: .6rem;
+  min-height: 44px;
   padding: .65rem .8rem;
   border: 1px solid #bfaf94;
   border-radius: 7px;
@@ -624,12 +655,29 @@ em { font-weight: inherit; }
 .workflow-needle-target {
   display: grid;
   place-items: center;
+  min-height: 44px;
+  max-width: 100%;
   padding: .65rem .9rem;
+  border: 0;
   border-radius: 8px;
   background: var(--green-deep);
   box-shadow: 2px 5px 0 #263c342e;
 }
 .workflow-needle-target img { width: 64px; height: auto; filter: brightness(0) invert(1); }
+
+.workflow-share-label:enabled,
+.workflow-needle-target:enabled:not([aria-disabled="true"]) { cursor: pointer; }
+.workflow-share-label:is(:enabled:hover, [aria-pressed="true"]) { border-color: var(--rust); background: #f9e8d3; }
+.workflow-steps[data-stage="ready"] .workflow-needle-target { opacity: .72; }
+.workflow-needle-target:enabled:not([aria-disabled="true"]):hover { background: #3b5146; }
+.workflow-feedback {
+  position: absolute;
+  inset: auto .2rem .3rem;
+  color: var(--green-deep);
+  text-align: center;
+  font-size: .8125rem;
+  font-weight: 700;
+}
 
 .workflow-extract { background: #f1e2cf; }
 .extract-fields { display: grid; gap: .28rem; font-size: .8125rem; font-weight: 600; }
@@ -648,6 +696,7 @@ em { font-weight: inherit; }
 .workflow-result small { color: var(--rust); font-size: .75rem; font-weight: 650; }
 .workflow-result strong { font: 1.3rem/.98 var(--serif); }
 .workflow-result span { color: var(--muted); font-size: .75rem; }
+.workflow-steps[data-stage="saved"] .workflow-result { border-color: #779173; box-shadow: 0 3px 0 #263c3429; }
 
 .workflow-text h3 { margin: .8rem 0 .32rem; font-size: clamp(1.66rem, 2.5vw, 2.4rem); line-height: 1; }
 .workflow-text p { color: var(--muted); line-height: 1.5; }
@@ -743,6 +792,28 @@ em { font-weight: inherit; }
 .example-details dt { font-weight: 620; }
 .example-details dd { margin: 0; color: var(--muted); }
 .recipe-details > div { grid-template-columns: minmax(5em, .31fr) minmax(0, 1fr); }
+
+.recipe-checklist { padding-block: .65rem .8rem; border-top: 1px solid var(--line); }
+.recipe-checklist fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.recipe-checklist legend { padding: 0; font-size: .925rem; font-weight: 620; }
+.recipe-ingredients { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .45rem; }
+.recipe-ingredients label {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 44px;
+  padding: .35rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #fcf4e7;
+  cursor: pointer;
+  font-size: .875rem;
+  transition: background-color .2s, border-color .2s;
+}
+.recipe-ingredients input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--green); cursor: inherit; }
+.recipe-ingredients label:hover { border-color: var(--rust); }
+.recipe-ingredients label:has(:checked) { border-color: #a3b498; background: #e5ebda; }
+.recipe-ingredients input:checked + span { color: var(--green-deep); text-decoration: line-through; }
 
 .showcase {
   padding-block: clamp(2.7rem, 5.6vw, 5rem);
@@ -870,9 +941,9 @@ em { font-weight: inherit; }
 }
 
 @keyframes gather-notes {
-  0%, 22% { top: var(--note-y); left: var(--note-x); transform: rotate(var(--note-tilt)); opacity: 1; }
-  58% { opacity: .95; }
-  83%, 100% { top: 50%; left: 50%; transform: rotate(0) scale(.35); opacity: 0; }
+  0%, 28% { top: var(--note-y); left: var(--note-x); transform: rotate(var(--note-tilt)); opacity: 1; }
+  52% { opacity: .95; }
+  78%, 100% { top: 50%; left: 50%; transform: rotate(0) scale(.35); opacity: 0; }
 }
 
 @keyframes stitch-loop {
@@ -884,6 +955,12 @@ em { font-weight: inherit; }
   0%, 57% { opacity: 0; transform: rotate(-5deg) scale(.75); }
   88% { opacity: 1; transform: rotate(1deg) scale(1.025); }
   100% { opacity: 1; transform: none; }
+}
+
+@keyframes save-stamp {
+  from { scale: .94; translate: 0 6px; }
+  62% { scale: 1.045; }
+  to { scale: 1; translate: 0 0; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -899,27 +976,21 @@ em { font-weight: inherit; }
     animation: brush-sweep var(--brush-duration, 1.45s) ease-in-out .18s both;
   }
 
-  @supports (view-timeline-name: --hoarding-view) and (animation-range: entry 55% cover 56%) {
-    .hoarding-notes { view-timeline-name: --hoarding-view; }
+  .hoarding-notes[data-stage="playing"] { --gather-duration: 3.6s; }
+  .hoarding-notes[data-stage="playing"]::before { animation: stitch-loop var(--gather-duration) linear both; }
+  .hoarding-notes[data-stage="playing"] .hoarding-note { animation: gather-notes var(--gather-duration) ease-in-out both; }
+  .hoarding-notes[data-stage="playing"] .hoarding-library { animation: reveal-library var(--gather-duration) var(--ease-out) both; }
 
-    .hoarding-notes::before {
-      content: "";
-      position: absolute;
-      inset: 15% 9%;
-      border: 2px dashed #a35738a8;
-      border-radius: 50%;
-      transform: rotate(-12deg);
-      animation: stitch-loop auto linear both;
-    }
+  .hoarding-notes[data-paused]::before,
+  .hoarding-notes[data-paused] :is(.hoarding-note, .hoarding-library) { animation-play-state: paused; }
 
-    .hoarding-note { animation: gather-notes auto ease-in-out both; }
-    .hoarding-library { display: block; animation: reveal-library auto var(--ease-out) both; }
-
-    .hoarding-notes::before, .hoarding-note, .hoarding-library {
-      animation-timeline: --hoarding-view;
-      animation-range: entry 55% cover 56%;
-    }
+  .workflow-steps[data-stage="sharing"] .workflow-needle-target { animation: save-stamp .42s var(--ease-out); }
+  .workflow-steps[data-stage="saved"] .extract-fields span {
+    animation: reveal-up .38s var(--ease-out) var(--field-delay, 0s) backwards;
   }
+  .extract-fields span:nth-child(2) { --field-delay: .1s; }
+  .extract-fields span:nth-child(3) { --field-delay: .2s; }
+  .workflow-steps[data-stage="saved"] .workflow-result { animation: save-stamp .52s var(--ease-out) .25s backwards; }
 }
 
 @media (min-width: 801px) {
@@ -981,7 +1052,7 @@ em { font-weight: inherit; }
 
 @media (max-width: 700px) {
   .hoarding { grid-template-columns: 1fr; gap: 1.4rem; }
-  .hoarding-copy, .hoarding-notes { grid-column: auto; grid-row: auto; }
+  .hoarding-copy, .hoarding-demo { grid-column: auto; grid-row: auto; }
 }
 
 @media (max-width: 620px) {
