@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="landing">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,15 +20,26 @@
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <header class="site-header wrap">
-      <a class="brand" href="./" aria-label="Needle home">
-        <img src="assets/needle-wordmark.png" width="89" height="31" alt="Needle">
-      </a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="#how-it-works">How it works</a>
-        <a href="#use-cases">Use cases</a>
-        <a class="nav-button" href="#app-screens">Explore the app</a>
-      </nav>
+    <header class="landing-header">
+      <div class="site-header wrap">
+        <a class="brand" href="./" aria-label="Needle home">
+          <img src="assets/needle-wordmark.png" width="89" height="31" alt="Needle">
+        </a>
+        <nav class="site-nav landing-nav" aria-label="Main navigation">
+          <button class="nav-toggle" type="button" aria-label="Menu" aria-controls="nav-links" aria-expanded="false" hidden>
+            <span class="nav-toggle-icon" aria-hidden="true"></span>
+            <span class="nav-toggle-label">Menu</span>
+          </button>
+          <ul class="nav-links" id="nav-links">
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#use-cases">Use cases</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="guides/">Guides</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+          <a class="nav-button button-dark" href="#app-screens">Explore the app <span class="link-arrow" aria-hidden="true"></span></a>
+        </nav>
+      </div>
     </header>
     <main id="main-content">
       <section class="hero wrap" aria-labelledby="hero-title">
@@ -215,16 +226,53 @@
         </article>
       </section>
 
+      <section class="product-features wrap" id="features" aria-labelledby="features-title">
+        <h2 id="features-title">Features.</h2>
+        <ul class="product-feature-grid">
+          <li>
+            <a class="product-feature" href="#screen-saved">
+              <h3>Saved library</h3>
+              <span class="link-arrow" aria-hidden="true"></span>
+              <p>Browse recipes, workouts, and other saves by category.</p>
+            </a>
+          </li>
+          <li>
+            <a class="product-feature" href="#screen-collections">
+              <h3>Collections</h3>
+              <span class="link-arrow" aria-hidden="true"></span>
+              <p>Keep trip ideas, weeknight recipes, or gym routines together.</p>
+            </a>
+          </li>
+          <li>
+            <a class="product-feature" href="#screen-map">
+              <h3>Saved places map</h3>
+              <span class="link-arrow" aria-hidden="true"></span>
+              <p>See which of your bookmarked spots are close enough to visit together.</p>
+            </a>
+          </li>
+          <li>
+            <a class="product-feature" href="#needle-assistant">
+              <h3>Needle Assistant</h3>
+              <span class="link-arrow" aria-hidden="true"></span>
+              <p>Enter a city or country to revisit the places you saved there.</p>
+            </a>
+          </li>
+        </ul>
+      </section>
+
       <section class="showcase" id="app-screens" aria-labelledby="showcase-title">
+        <span class="showcase-anchor" id="screen-saved" aria-hidden="true"></span>
+        <span class="showcase-anchor" id="screen-collections" aria-hidden="true"></span>
+        <span class="showcase-anchor" id="screen-map" aria-hidden="true"></span>
         <div class="showcase-inner wrap">
           <div class="showcase-copy">
             <p class="eyebrow"><span class="pin-mark" aria-hidden="true"></span> Inside Needle</p>
             <h2 id="showcase-title">Your saves <em>within <span class="brush-mark" data-brush="scroll">reach.</span></em></h2>
             <p class="showcase-summary">Browse by category, create a collection, or see where your saved places are.</p>
             <div class="screen-tabs" role="tablist" aria-label="App screens">
-              <button id="tab-saved" type="button" role="tab" aria-controls="panel-saved" aria-selected="true">Saved</button>
-              <button id="tab-collections" type="button" role="tab" aria-controls="panel-collections" aria-selected="false" tabindex="-1">Collections</button>
-              <button id="tab-map" type="button" role="tab" aria-controls="panel-map" aria-selected="false" tabindex="-1">Map</button>
+              <button id="tab-saved" type="button" role="tab" aria-controls="panel-saved" aria-selected="true" data-screen="screen-saved">Saved</button>
+              <button id="tab-collections" type="button" role="tab" aria-controls="panel-collections" aria-selected="false" tabindex="-1" data-screen="screen-collections">Collections</button>
+              <button id="tab-map" type="button" role="tab" aria-controls="panel-map" aria-selected="false" tabindex="-1" data-screen="screen-map">Map</button>
             </div>
             <p class="screen-language">Screenshots from the Turkish app.</p>
           </div>
@@ -259,7 +307,7 @@
         </div>
       </section>
 
-      <section class="assistant wrap" aria-labelledby="assistant-title">
+      <section class="assistant wrap" id="needle-assistant" aria-labelledby="assistant-title">
         <div class="assistant-art" data-reveal>
           <div class="assistant-paper" aria-hidden="true"></div>
           <div class="device assistant-device"><img src="assets/asistan.webp" width="760" height="1450" loading="lazy" alt="Needle Assistant showing two previously saved places in Germany"></div>
@@ -270,11 +318,41 @@
           <p>Enter a city or country. The assistant finds places from your own saves for your next trip.</p>
         </div>
       </section>
+
+      <section class="faq wrap" id="faq" aria-labelledby="faq-title">
+        <div class="faq-intro">
+          <h2 id="faq-title">Frequently asked <em>questions.</em></h2>
+          <p>Still have a question? <a href="contact/">Contact us</a>.</p>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Which links can I save?</summary>
+            <p>Needle supports links from TikTok, Instagram, YouTube, and X. Open the post’s share menu and choose Needle.</p>
+          </details>
+          <details>
+            <summary>Can I save a screenshot?</summary>
+            <p>Yes. Upload a screenshot from your camera roll and Needle can analyze the image for useful details.</p>
+          </details>
+          <details>
+            <summary>What details does Needle extract?</summary>
+            <p>It depends on what you save. Needle looks for ingredients and steps in recipes, exercises and reps in workouts, and titles and short synopses in film recommendations.</p>
+          </details>
+          <details>
+            <summary>How can I organize my saves?</summary>
+            <p>Browse your library by category or create collections for things you want to keep together. Saved places also appear on a map.</p>
+          </details>
+          <details>
+            <summary>What can I ask Needle Assistant?</summary>
+            <p>Enter a city or country and the assistant finds places you’ve saved there. Try asking, “What did I save in Germany?”</p>
+          </details>
+        </div>
+      </section>
     </main>
     <footer class="site-footer">
       <div class="wrap footer-inner">
         <a class="brand" href="./" aria-label="Needle home"><img src="assets/needle-wordmark.png" width="89" height="31" alt="Needle"></a>
         <nav aria-label="Footer navigation">
+          <a href="guides/">Guides</a>
           <a href="privacy/">Privacy</a>
           <a href="terms/">Terms</a>
           <a href="contact/">Contact</a>

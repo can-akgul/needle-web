@@ -1,3 +1,59 @@
+const landingNav = document.querySelector('.landing-nav');
+
+if (landingNav) {
+  const menuToggle = landingNav.querySelector('.nav-toggle');
+  const mobileNav = window.matchMedia('(max-width: 800px)');
+
+  function closeMenu() {
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }
+
+  menuToggle.hidden = false;
+  menuToggle.addEventListener('click', () => {
+    const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+    menuToggle.setAttribute('aria-expanded', String(!isOpen));
+  });
+
+  landingNav.addEventListener('click', (event) => {
+    if (event.target.closest('a')) closeMenu();
+  });
+
+  landingNav.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !landingNav.contains(event.relatedTarget)) closeMenu();
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!landingNav.contains(event.target)) closeMenu();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || menuToggle.getAttribute('aria-expanded') !== 'true') return;
+    closeMenu();
+    menuToggle.focus();
+  });
+
+  mobileNav.addEventListener('change', closeMenu);
+}
+
+const guideList = document.querySelector('.guide-list');
+
+if (guideList) {
+  function openGuide(hash) {
+    const guide = document.getElementById(hash.slice(1));
+    if (guideList.contains(guide)) guide.open = true;
+  }
+
+  openGuide(location.hash);
+  window.addEventListener('hashchange', () => openGuide(location.hash));
+
+  for (const card of document.querySelectorAll('.guide-card')) {
+    card.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      openGuide(card.hash);
+    });
+  }
+}
+
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 
 function selectTab(selectedTab) {
@@ -8,6 +64,20 @@ function selectTab(selectedTab) {
     tab.tabIndex = isSelected ? 0 : -1;
     panel.hidden = !isSelected;
   }
+}
+
+function selectLinkedTab() {
+  const linkedTab = tabs.find((tab) => location.hash === `#${tab.dataset.screen}`);
+  if (linkedTab) selectTab(linkedTab);
+}
+
+selectLinkedTab();
+window.addEventListener('hashchange', selectLinkedTab);
+
+for (const link of document.querySelectorAll('.product-feature[href^="#screen-"]')) {
+  link.addEventListener('click', () => {
+    if (link.hash === location.hash) selectLinkedTab();
+  });
 }
 
 for (const [index, tab] of tabs.entries()) {
